@@ -53,8 +53,16 @@ test:
 	@echo "OK: las 3 URLs responden"
 
 images:
-	@for img in $(IMAGES); do docker pull $$img; done
-	k3d image import -c $(CLUSTER) --mode direct $(IMAGES)
+	@set -e; for img in $(IMAGES); do \
+	  echo "==> $$img"; \
+	  docker pull -q $$img || exit 1; \
+	  ok=0; \
+	  for i in 1 2 3; do \
+	    if k3d image import -c $(CLUSTER) --mode direct $$img; then ok=1; break; fi; \
+	    echo "  reintento $$i/3 de $$img"; sleep 3; \
+	  done; \
+	  [ $$ok = 1 ] || { echo "  FALLO al importar $$img"; exit 1; }; \
+	done
 
 check-images:
 	@for img in $(IMAGES); do docker manifest inspect $$img >/dev/null && echo "OK  $$img" || echo "MAL $$img"; done

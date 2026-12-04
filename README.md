@@ -1,6 +1,6 @@
 # Mini-NorteLog en Kubernetes (k3d)
 
-[![ci](https://github.com/<USUARIO>/mini-nortelog-k8s/actions/workflows/ci.yml/badge.svg)](https://github.com/<USUARIO>/mini-nortelog-k8s/actions/workflows/ci.yml)
+[![ci](https://github.com/FallenAngel666-nier/kubernetes-clase/actions/workflows/ci.yml/badge.svg)](https://github.com/FallenAngel666-nier/kubernetes-clase/actions/workflows/ci.yml)
 
 Entorno Kubernetes reproducible y declarativo con los servicios mínimos de la empresa ficticia
 NorteLog: web corporativa (nginx + ConfigMap), seguimiento de envíos (3 réplicas balanceadas),

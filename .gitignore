@@ -1,0 +1,10 @@
+# secretos y credenciales
+.env
+*.env.local
+# kubeconfig de k3d: contiene certificados de admin del clúster
+kubeconfig*
+*.kubeconfig
+.k3d/
+# ruido
+.DS_Store
+*.swp

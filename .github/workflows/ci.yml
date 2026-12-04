@@ -25,7 +25,8 @@ jobs:
         run: |
           curl -sSfL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz \
             | tar -xz -C /usr/local/bin kubeconform
-          kubeconform -strict -summary -kubernetes-version 1.37.3 k8s/
+          kubeconform -strict -summary -kubernetes-version 1.37.3 \
+            $(find k8s -name '*.yaml' ! -name 'kustomization.yaml' | sort)
       - name: gitleaks
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \

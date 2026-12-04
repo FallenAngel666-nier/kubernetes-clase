@@ -61,7 +61,7 @@ check-images:
 
 lint:
 	@command -v yamllint >/dev/null && yamllint -c .yamllint.yml k8s/ k3d/ .github/ || echo "yamllint no instalado"
-	@command -v kubeconform >/dev/null && kubeconform -strict -summary -kubernetes-version 1.37.3 k8s/ || echo "kubeconform no instalado"
+	@command -v kubeconform >/dev/null && kubeconform -strict -summary -kubernetes-version 1.37.3 $$(find k8s -name '*.yaml' ! -name 'kustomization.yaml' | sort) || echo "kubeconform no instalado"
 
 stop:
 	k3d cluster stop $(CLUSTER)
